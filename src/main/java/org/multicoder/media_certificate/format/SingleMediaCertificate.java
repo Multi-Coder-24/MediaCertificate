@@ -43,6 +43,11 @@ public class SingleMediaCertificate {
     private byte[] Key_2;
     private byte[] Key_3;
 
+    /// Generates A new Single Media Certificate using the provided information.
+    /// @param name The name for the Media Certificate.
+    /// @param expiry The Expiry date for the Media Certificate.
+    /// @param password The user's password.
+    /// @param appSecret The Application's own secret
     public SingleMediaCertificate(String name,LocalDateTime expiry,char[] password,char[] appSecret) {
         try{
             this.Name = name;
@@ -75,7 +80,19 @@ public class SingleMediaCertificate {
 
     }
 
-    public SingleMediaCertificate(KeyStore keystore, String name, UUID serialID, LocalDateTime expiry, char[] password, char[] appSecret, char[] generated, byte[] signingData, byte[] key1, byte[] key2, byte[] key3) {
+    /// Creates the Single Media Certificate used by {@link Serialization}
+    /// @param keystore The decoded Keystore.
+    /// @param name The decoded Name.
+    /// @param serialID The decoded Serial ID
+    /// @param expiry The decoded Expiry Date.
+    /// @param password The provided Password.
+    /// @param appSecret The provided Application Secret.
+    /// @param generated The provided Generated Secret.
+    /// @param signingData The decoded Key info for the {@link Serialization} functions.
+    /// @param key1 The decoded key info for key 1.
+    /// @param key2 The decoded key info for key 2.
+    /// @param key3 The decoded key info for key 3.
+    private SingleMediaCertificate(KeyStore keystore, String name, UUID serialID, LocalDateTime expiry, char[] password, char[] appSecret, char[] generated, byte[] signingData, byte[] key1, byte[] key2, byte[] key3) {
         Keystore = keystore;
         Name = name;
         SerialID = serialID;
@@ -90,7 +107,11 @@ public class SingleMediaCertificate {
     }
 
     public static class Serialization{
-        public static @Nullable BsonDocument Serialize(@NonNull SingleMediaCertificate certificate){
+        /// Converts the {@link SingleMediaCertificate} into it's encrypted {@link BsonDocument}
+        /// @param certificate The provided certificate.
+        /// @return The encrypted Bson
+        /// @throws RuntimeException should there be an issue, Check the log info for more details.
+        public static BsonDocument Serialize(@NonNull SingleMediaCertificate certificate){
             try{
                 BsonDocument result = new BsonDocument();
                 ByteArrayOutputStream stream = new ByteArrayOutputStream();
@@ -111,10 +132,17 @@ public class SingleMediaCertificate {
             }
             catch(Exception e){
                 Entrypoint.LOG.error("Error serializing SingleMediaCertificate",e);
-                return null;
+                throw new RuntimeException(e);
             }
         }
-        public static @Nullable SingleMediaCertificate Deserialize(@NonNull BsonDocument document,char[] Password,char[] AppSecret){
+
+        /// Tries to read the {@link SingleMediaCertificate} from the {@link BsonDocument}
+        /// @param document The encrypted Bson.
+        /// @param Password The user's Password.
+        /// @param AppSecret The Application Secret.
+        /// @return The Media Certificate using a private constructor.
+        /// @throws RuntimeException should there be an issue, Check the log info for more details.
+        public static SingleMediaCertificate Deserialize(@NonNull BsonDocument document,char[] Password,char[] AppSecret){
             try{
                 byte[] Hash = document.getBinary("password").getData();
                 if(!Arrays.equals(Hash, SecurityOperations.HashInput(new String(Password)))){throw new Exception("Invalid Password");}
@@ -134,22 +162,28 @@ public class SingleMediaCertificate {
             }
             catch(Exception e){
                 Entrypoint.LOG.error("Error Deserializing SingleMediaCertificate",e);
-                return null;
+                throw new RuntimeException(e);
             }
         }
     }
 
     public static class SecurityOperations{
-        public static byte @Nullable[] HashInput(@NonNull String input){
+
+        /// Hashes the input using SHA3-512 and returns the result
+        /// @param input The value to be hashed.
+        /// @return the resulting hash
+        /// @throws RuntimeException should there be an issue, Check the log info for more details.
+        public static byte[] HashInput(@NonNull String input){
             try{
                 MessageDigest md = MessageDigest.getInstance("SHA3-512");
                 return md.digest(input.getBytes());
             }
             catch(Exception e){
                 Entrypoint.LOG.error("Error Hashing Input",e);
-                return null;
+                throw new RuntimeException(e);
             }
         }
+
         public static byte @Nullable[] CipherData(byte @NonNull[] Key_data, @NonNull String value){
             try{
                 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -163,6 +197,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static @Nullable String DecipherData(byte @NonNull[] Key_data, byte[] value){
             try{
                 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -176,6 +211,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] SecureKeyData1(byte @NonNull[] Key_data, @NonNull KeyStore keyStore){
             try{
                 Cipher cipher1 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -187,6 +223,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] UnlockKeyData1(byte @NonNull[] Key_data, @NonNull KeyStore keyStore,char[] Secret){
             try{
                 Cipher cipher1 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -198,6 +235,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] SecureKeyData2(byte @NonNull[] Key_data, @NonNull KeyStore keyStore){
             try{
                 Cipher cipher2 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -209,6 +247,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] UnlockKeyData2(byte @NonNull[] Key_data, @NonNull KeyStore keyStore,char[] Secret){
             try{
                 Cipher cipher2 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -220,6 +259,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] SecureKeyData3(byte @NonNull[] Key_data, @NonNull KeyStore keyStore){
             try{
                 Cipher cipher3 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -231,6 +271,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] UnlockKeyData3(byte @NonNull[] Key_data, @NonNull KeyStore keyStore,char[] Secret){
             try{
                 Cipher cipher3 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -242,6 +283,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] SecureKeyData(byte @NonNull[] Key_data, @NonNull KeyStore keyStore){
             try{
                 Cipher cipher1 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
@@ -253,6 +295,7 @@ public class SingleMediaCertificate {
                 return null;
             }
         }
+
         public static byte @Nullable[] UnlockKeyData(byte @NonNull[] Key_data, @NonNull KeyStore keyStore,char[] Secret){
             try{
                 Cipher cipher1 = Cipher.getInstance("RSA/ECB/OAEPWithSHA3-256AndMGF1Padding");
