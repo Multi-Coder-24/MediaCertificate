@@ -1,0 +1,2 @@
+# Media Certificate Utility by MultiCoder
+Welcome to the re-designed Media Certificate application designed for cross-platform. After several years, we have finally settled on a re-work of the old project into a more modern and cryptographically secure version. You can download the application from the releases tab on GitHub or SourceForge. Although if you are more security focused you can download the source and follow the developer setup guide to assist you in creating a truly private version.

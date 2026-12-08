@@ -11,14 +11,12 @@ public class Entrypoint {
     public static Logger LOG = LogManager.getLogger("Media Certificate");
 
     static void main(String[] ignored){
-        while(!LOG.isInfoEnabled()){System.out.println("Waiting For Logger");}
         LOG.info("Starting Media Certificate");
         LOG.info("Registering Security Provider");
         Security.addProvider(new BouncyCastleProvider());
         LOG.info("Security Provider Registered");
         LOG.info("Loading Screen");
-        MainScreen ignored1 = new MainScreen();
-        LOG.info("Work In Progress");
+        new MainScreen();
         /*
             TODO: Publish Source Code.
             TODO: Create Wiki/Help Information.
