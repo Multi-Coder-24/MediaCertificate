@@ -20,7 +20,6 @@ public class Entrypoint {
         MainScreen screen = new MainScreen();
         LOG.info("Work In Progress");
         /*
-            TODO: Design UI.
             TODO: Publish Source Code.
             TODO: Create Wiki/Help Information.
          */
