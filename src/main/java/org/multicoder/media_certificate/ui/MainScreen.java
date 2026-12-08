@@ -1,0 +1,120 @@
+package org.multicoder.media_certificate.ui;
+
+import org.jdesktop.swingx.JXDatePicker;
+import org.jdesktop.swingx.JXFrame;
+import org.jdesktop.swingx.JXLoginPane;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.desktop.ScreenSleepEvent;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class MainScreen extends JXFrame implements ActionListener {
+    final Font main = new Font("Arial",Font.PLAIN,20);
+    // Menu
+    JMenuBar bar = new JMenuBar();
+    JMenu file = new JMenu("File");
+    JMenuItem file_open = new JMenuItem("Open MCF");
+    JMenuItem file_save = new JMenuItem("Save MCF");
+    JMenuItem file_create = new JMenuItem("Create MCF");
+    JMenuItem file_encrypt = new JMenuItem("Encrypt File");
+    JMenuItem file_decrypt = new JMenuItem("Decrypt File");
+
+    // Certificate Labels
+    JLabel nameLabel = new JLabel("Name");
+    JLabel passwordLabel = new JLabel("Password");
+    JLabel expiryLabel = new JLabel("Expiry Date");
+    JLabel serialIDLabel = new JLabel("Serial ID");
+    // Certificate Input Fields
+    JPasswordField password = new JPasswordField();
+    JTextField name = new JTextField();
+    JXDatePicker expiry = new JXDatePicker();
+    JLabel serialID = new JLabel("00000000-0000-0000-0000-000000000000");
+    // Extra fields
+    JCheckBox showHidePassword = new JCheckBox("show password");
+
+
+    public MainScreen() {
+        super("Media Certificate");
+        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        int X = (dim.width / 3);
+        int Y = (dim.height / 4);
+        setLocation(X,Y);
+        setSize(600,400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(null);
+        setResizable(false);
+        setFont(main);
+        // Menu Bar
+        bar.setFont(main);
+        file.setFont(main);
+        file_open.setFont(main);
+        file_save.setFont(main);
+        file_create.setFont(main);
+        file_encrypt.setFont(main);
+        file_decrypt.setFont(main);
+        setJMenuBar(bar);
+        file.add(file_open);
+        file.add(file_save);
+        file.add(file_create);
+        file.add(file_encrypt);
+        file.add(file_decrypt);
+        file_open.addActionListener(this);
+        file_save.addActionListener(this);
+        file_create.addActionListener(this);
+        file_encrypt.addActionListener(this);
+        file_decrypt.addActionListener(this);
+        bar.add(file);
+
+        //  Certificate labels
+        passwordLabel.setBounds(10,90,100,30);
+        passwordLabel.setFont(main);
+        nameLabel.setBounds(10,10,150,30);
+        nameLabel.setFont(main);
+        expiryLabel.setBounds(10,50,150,30);
+        expiryLabel.setFont(main);
+        serialIDLabel.setBounds(10,130,100,30);
+        serialIDLabel.setFont(main);
+        // Certificate inputs
+        password.setBounds(120,90,150,30);
+        password.setFont(main);
+        password.setEchoChar('*');
+        name.setBounds(120,10,150,30);
+        name.setFont(main);
+        expiry.setBounds(120, 50,150,30);
+        expiry.setFont(main);
+        expiry.setFormats("dd/MM/yyyy");
+        serialID.setBounds(120,130,400,30);
+        serialID.setFont(main);
+        // Extra fields
+        showHidePassword.setBounds(270,90,200,30);
+        showHidePassword.setFont(main);
+        showHidePassword.addActionListener(this);
+
+        // Add labels
+        add(passwordLabel);
+        add(nameLabel);
+        add(expiryLabel);
+        add(serialIDLabel);
+        // Add inputs
+        add(password);
+        add(name);
+        add(expiry);
+        add(serialID);
+        // Add Extra fields
+        add(showHidePassword);
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == showHidePassword){
+            if(showHidePassword.isSelected()){
+                password.setEchoChar('\u0000');
+            }else {
+                password.setEchoChar('*');
+            }
+        }
+    }
+}

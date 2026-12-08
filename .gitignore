@@ -39,5 +39,8 @@ bin/
 ### VS Code ###
 .vscode/
 
+### User ###
+src/main/java/org/multicoder/media_certificate/ui/AppSecret.java
+
 ### Mac OS ###
 .DS_Store
