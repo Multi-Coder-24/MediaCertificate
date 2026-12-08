@@ -28,17 +28,17 @@ import java.util.*;
 
 @SuppressWarnings("unused")
 public class SingleMediaCertificate {
-    private KeyStore Keystore;
+    private final KeyStore Keystore;
     public final String Name;
-    private char[] Password;
-    private char[] AppSecret;
-    private char[] GeneratedSecret;
+    private final char[] Password;
+    private final char[] AppSecret;
+    private final char[] GeneratedSecret;
     public final UUID SerialID;
     public final LocalDateTime Expiry;
-    private byte[] Signing;
-    private byte[] Key_1;
-    private byte[] Key_2;
-    private byte[] Key_3;
+    private final byte[] Signing;
+    private final byte[] Key_1;
+    private final byte[] Key_2;
+    private final byte[] Key_3;
 
     /// Generates A new Single Media Certificate using the provided information.
     /// @param name The name for the Media Certificate.

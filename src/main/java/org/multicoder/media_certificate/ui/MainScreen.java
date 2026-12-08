@@ -1,17 +1,14 @@
 package org.multicoder.media_certificate.ui;
 
 import org.bson.BsonDocument;
-import org.bson.json.JsonWriterSettings;
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXFrame;
-import org.jdesktop.swingx.JXLoginPane;
 import org.multicoder.media_certificate.Entrypoint;
 import org.multicoder.media_certificate.format.SingleMediaCertificate;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
-import java.awt.desktop.ScreenSleepEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileInputStream;
@@ -19,9 +16,7 @@ import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
