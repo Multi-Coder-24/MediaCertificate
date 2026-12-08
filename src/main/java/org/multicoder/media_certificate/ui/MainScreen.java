@@ -1,16 +1,32 @@
 package org.multicoder.media_certificate.ui;
 
+import org.bson.BsonDocument;
+import org.bson.json.JsonWriterSettings;
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXFrame;
 import org.jdesktop.swingx.JXLoginPane;
+import org.multicoder.media_certificate.Entrypoint;
+import org.multicoder.media_certificate.format.SingleMediaCertificate;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.awt.desktop.ScreenSleepEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.Timestamp;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 
 public class MainScreen extends JXFrame implements ActionListener {
+    SingleMediaCertificate certificate;
     final Font main = new Font("Arial",Font.PLAIN,20);
     // Menu
     JMenuBar bar = new JMenuBar();
@@ -33,7 +49,8 @@ public class MainScreen extends JXFrame implements ActionListener {
     JLabel serialID = new JLabel("00000000-0000-0000-0000-000000000000");
     // Extra fields
     JCheckBox showHidePassword = new JCheckBox("show password");
-
+    JFileChooser saver = new JFileChooser("../");
+    JFileChooser loader = new JFileChooser("../");
 
     public MainScreen() {
         super("Media Certificate");
@@ -91,6 +108,8 @@ public class MainScreen extends JXFrame implements ActionListener {
         showHidePassword.setBounds(270,90,200,30);
         showHidePassword.setFont(main);
         showHidePassword.addActionListener(this);
+        saver.setFileFilter(new FileNameExtensionFilter("Media Certificate Files","MCF"));
+        loader.setFileFilter(new FileNameExtensionFilter("Media Certificate Files","MCF"));
 
         // Add labels
         add(passwordLabel);
@@ -114,6 +133,52 @@ public class MainScreen extends JXFrame implements ActionListener {
                 password.setEchoChar('\u0000');
             }else {
                 password.setEchoChar('*');
+            }
+        }
+        else if(e.getSource() == file_create){
+            if(password.getPassword().length == 0){
+                JOptionPane.showMessageDialog(this,"No Password Entered. Media Certificate Creation Unsuccessful.");
+            }
+            LocalDateTime expiryDate = LocalDateTime.parse(DateFormat.getInstance().format(expiry.getDate()), DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm"));
+            certificate = new SingleMediaCertificate(name.getText(), expiryDate,password.getPassword(),AppSecret.Secret.toCharArray());
+            serialID.setText(certificate.SerialID.toString());
+            JOptionPane.showMessageDialog(this,"Media Certificate Creation Successful.");
+        }
+        else if(e.getSource() == file_save){
+            if(saver.showDialog(this,"Save") == JFileChooser.APPROVE_OPTION){
+                try{
+                    String filename = saver.getSelectedFile().getAbsolutePath();
+                    BsonDocument doc = SingleMediaCertificate.Serialization.Serialize(certificate);
+                    FileOutputStream fos = new FileOutputStream(filename);
+                    fos.write(doc.toJson().getBytes(StandardCharsets.UTF_8));
+                    fos.flush();
+                    fos.close();
+                    doc.clear();
+                    JOptionPane.showMessageDialog(this,"Saved MCF to: " + filename);
+                } catch (Exception ex) {
+                    Entrypoint.LOG.error("Error Saving MCF, ",e);
+                    throw new RuntimeException(ex);
+                }
+
+            }
+        }else if(e.getSource() == file_open){
+            if(password.getPassword().length == 0){
+                JOptionPane.showMessageDialog(this,"No Password Entered, Failed to Read MCF File");
+            }
+            else {
+                if(loader.showDialog(this,"Load") == JFileChooser.APPROVE_OPTION){
+                    try{
+                        String filename = loader.getSelectedFile().getAbsolutePath();
+                        certificate = SingleMediaCertificate.Serialization.Deserialize(BsonDocument.parse(new String(new FileInputStream(filename).readAllBytes())),password.getPassword(),AppSecret.Secret.toCharArray());
+                        name.setText(certificate.Name);
+                        expiry.setDate(Timestamp.from(certificate.Expiry.toInstant(ZoneOffset.UTC)));
+                        serialID.setText(certificate.SerialID.toString());
+                        JOptionPane.showMessageDialog(this,"Successfully Read MCF File");
+                    } catch (Exception ex) {
+                        Entrypoint.LOG.error("Error Reading MCF, ",e);
+                        throw new RuntimeException(ex);
+                    }
+                }
             }
         }
     }
