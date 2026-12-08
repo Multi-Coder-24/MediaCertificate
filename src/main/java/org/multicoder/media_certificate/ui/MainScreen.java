@@ -44,8 +44,9 @@ public class MainScreen extends JXFrame implements ActionListener {
     JLabel serialID = new JLabel("00000000-0000-0000-0000-000000000000");
     // Extra fields
     JCheckBox showHidePassword = new JCheckBox("show password");
-    JFileChooser saver = new JFileChooser("../");
-    JFileChooser loader = new JFileChooser("../");
+    JFileChooser saver = new JFileChooser("./");
+    JFileChooser loader = new JFileChooser("./");
+    JFileChooser opener = new JFileChooser("./");
 
     public MainScreen() {
         super("Media Certificate");
@@ -173,6 +174,24 @@ public class MainScreen extends JXFrame implements ActionListener {
                         Entrypoint.LOG.error("Error Reading MCF, ",e);
                         throw new RuntimeException(ex);
                     }
+                }
+            }
+        } else if (e.getSource() == file_encrypt) {
+            if(certificate != null){
+                opener.setFileFilter(null);
+                if(opener.showDialog(this,"Open") == JFileChooser.APPROVE_OPTION){
+                    String filename = opener.getSelectedFile().getAbsolutePath();
+                    certificate.LockFile(filename);
+                    JOptionPane.showMessageDialog(this,"Successfully Encrypted File\nUsing MCF: " + certificate.SerialID.toString());
+                }
+            }
+        } else if (e.getSource() == file_decrypt) {
+            if(certificate != null) {
+                opener.setFileFilter(new FileNameExtensionFilter("Encrypted Data Files","EDF"));
+                if (opener.showDialog(this, "Open") == JFileChooser.APPROVE_OPTION) {
+                    String filename = opener.getSelectedFile().getAbsolutePath();
+                    certificate.UnlockFile(filename);
+                    JOptionPane.showMessageDialog(this,"Successfully Decrypted File\nUsing MCF: " + certificate.SerialID.toString());
                 }
             }
         }

@@ -115,6 +115,8 @@ public class SingleMediaCertificate {
             fos.write(data);
             fos.flush();
             fos.close();
+            File f = new File(filename);
+            f.delete();
         } catch (Exception e) {
             Entrypoint.LOG.error("Error locking file, ",e);
             throw new RuntimeException(e);
@@ -131,6 +133,8 @@ public class SingleMediaCertificate {
             fos.write(data);
             fos.flush();
             fos.close();
+            File f = new File(filename);
+            f.delete();
         } catch (Exception e) {
             Entrypoint.LOG.error("Error unlocking file, ",e);
             throw new RuntimeException(e);
