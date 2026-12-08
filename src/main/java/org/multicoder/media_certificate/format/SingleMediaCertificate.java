@@ -26,7 +26,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-@SuppressWarnings("unused")
+@SuppressWarnings("all")
 public class SingleMediaCertificate {
     private final KeyStore Keystore;
     public final String Name;
@@ -103,6 +103,7 @@ public class SingleMediaCertificate {
         Key_2 = key2;
         Key_3 = key3;
     }
+
 
     public void LockFile(String filename){
         try{
