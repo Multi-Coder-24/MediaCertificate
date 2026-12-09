@@ -126,6 +126,10 @@ public class MainScreen extends JXFrame implements ActionListener {
                 JOptionPane.showMessageDialog(this,"No Password Entered. Media Certificate Creation Unsuccessful.");
             }
             LocalDateTime expiryDate = LocalDateTime.parse(DateFormat.getInstance().format(expiry.getDate()), DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm"));
+            if(expiryDate.isBefore(LocalDateTime.now())){
+                JOptionPane.showMessageDialog(this,"Cannot set expiry to a date before now");
+                return;
+            }
             certificate = new SingleMediaCertificate(name.getText(), expiryDate,password.getPassword(),AppSecret.Secret.toCharArray());
             serialID.setText(certificate.SerialID.toString());
             JOptionPane.showMessageDialog(this,"Media Certificate Creation Successful.");
@@ -134,6 +138,7 @@ public class MainScreen extends JXFrame implements ActionListener {
             if(saver.showDialog(this,"Save") == JFileChooser.APPROVE_OPTION){
                 try{
                     String filename = saver.getSelectedFile().getAbsolutePath();
+                    if(!filename.endsWith(".MCF")) filename += ".MCF";
                     BsonDocument doc = SingleMediaCertificate.Serialization.Serialize(certificate);
                     FileOutputStream fos = new FileOutputStream(filename);
                     fos.write(doc.toJson().getBytes(StandardCharsets.UTF_8));
@@ -159,6 +164,12 @@ public class MainScreen extends JXFrame implements ActionListener {
                         name.setText(certificate.Name);
                         expiry.setDate(Timestamp.from(certificate.Expiry.toInstant(ZoneOffset.UTC)));
                         serialID.setText(certificate.SerialID.toString());
+                        if(certificate.Expiry.isBefore(LocalDateTime.now())){
+                            JOptionPane.showMessageDialog(this,"Certificate Expired, Encryption Option Disabled");
+                            encrypt_file.setEnabled(false);
+                        }else{
+                            encrypt_file.setEnabled(true);
+                        }
                         JOptionPane.showMessageDialog(this,"Successfully Read MCF File");
                     } catch (Exception ex) {
                         Entrypoint.LOG.error("Error Reading MCF, ",e);
@@ -171,8 +182,13 @@ public class MainScreen extends JXFrame implements ActionListener {
                 opener.setFileFilter(null);
                 if(opener.showDialog(this,"Open") == JFileChooser.APPROVE_OPTION){
                     String filename = opener.getSelectedFile().getAbsolutePath();
-                    certificate.LockFile(filename);
-                    JOptionPane.showMessageDialog(this,"Successfully Encrypted File\nUsing MCF: " + certificate.SerialID.toString());
+                    opener.setFileFilter(new FileNameExtensionFilter("Encrypted Data Files","EDF"));
+                    if(opener.showDialog(this,"Save") == JFileChooser.APPROVE_OPTION){
+                        String result = opener.getSelectedFile().getAbsolutePath();
+                        if(!result.endsWith(".EDF")) result += ".EDF";
+                        certificate.LockFile(filename,result);
+                        JOptionPane.showMessageDialog(this,"Successfully Encrypted File\nUsing MCF: " + certificate.SerialID.toString());
+                    }
                 }
             }
         } else if (e.getSource() == decrypt_file) {

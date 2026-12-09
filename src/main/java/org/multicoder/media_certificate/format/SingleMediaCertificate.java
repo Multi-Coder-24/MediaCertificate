@@ -25,6 +25,9 @@ import java.security.cert.X509Certificate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import java.util.zip.ZipOutputStream;
 
 @SuppressWarnings("all")
 public class SingleMediaCertificate {
@@ -105,17 +108,23 @@ public class SingleMediaCertificate {
     }
 
 
-    public void LockFile(String filename){
+    public void LockFile(String filename,String output){
         try{
-            String result = filename + ".EDF";
             FileInputStream fis = new FileInputStream(filename);
             byte[] data = fis.readAllBytes();
             fis.close();
             data = SecurityOperations.EncryptContent(data,this);
-            FileOutputStream fos = new FileOutputStream(result);
-            fos.write(data);
-            fos.flush();
-            fos.close();
+            ZipEntry location = new ZipEntry("location.txt");
+            ZipEntry content = new ZipEntry("content.bin");
+            ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(output));
+            zip.putNextEntry(location);
+            zip.write(filename.getBytes(StandardCharsets.UTF_8));
+            zip.closeEntry();
+            zip.putNextEntry(content);
+            zip.write(data);
+            zip.closeEntry();
+            zip.flush();
+            zip.close();
             File f = new File(filename);
             f.delete();
         } catch (Exception e) {
@@ -125,15 +134,15 @@ public class SingleMediaCertificate {
     }
     public void UnlockFile(String filename){
         try{
-            String result = filename.substring(0,filename.length() - 4);
-            FileInputStream fis = new FileInputStream(filename);
-            byte[] data = fis.readAllBytes();
-            fis.close();
-            data = SecurityOperations.DecryptContent(data,this);
-            FileOutputStream fos = new FileOutputStream(result);
-            fos.write(data);
+            ZipFile zip = new ZipFile(filename);
+            String output = new String(zip.getInputStream(zip.getEntry("location.txt")).readAllBytes());
+            byte[] content = zip.getInputStream(zip.getEntry("content.bin")).readAllBytes();
+            content = SecurityOperations.DecryptContent(content,this);
+            FileOutputStream fos = new FileOutputStream(output);
+            zip.close();
+            fos.write(content);
             fos.flush();
-            fos.close();
+            fos.flush();
             File f = new File(filename);
             f.delete();
         } catch (Exception e) {
