@@ -17,9 +17,5 @@ public class Entrypoint {
         LOG.info("Security Provider Registered");
         LOG.info("Loading Screen");
         new MainScreen();
-        /*
-            TODO: Publish Source Code.
-            TODO: Create Wiki/Help Information.
-         */
     }
 }
