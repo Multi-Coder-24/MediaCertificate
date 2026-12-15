@@ -8,6 +8,9 @@ import javafx.scene.text.Font;
 import javafx.stage.FileChooser;
 import org.multicoder.media_certificate.format.SingleMediaCertificate;
 
+import java.time.chrono.Chronology;
+import java.util.Locale;
+
 @SuppressWarnings("unused")
 public class Screen extends Pane {
     SingleMediaCertificate certificate;
@@ -32,8 +35,7 @@ public class Screen extends Pane {
     //  Extra
     public CheckBox show_password = new CheckBox("Show Password");
 
-    public FileChooser file_saver = new FileChooser();
-    public FileChooser file_opener = new FileChooser();
+    public FileChooser fileChooser = new FileChooser();
 
     public Screen(){
         setMinWidth(600);
@@ -70,9 +72,60 @@ public class Screen extends Pane {
     private void setupNodes() {
         create_cert.setLayoutX(10);
         create_cert.setLayoutY(240);
-        create_cert.setMinWidth(150);
-        create_cert.setMinHeight(30);
+        create_cert.setMinSize(150,30);
         create_cert.setFont(primary);
+        save_cert.setLayoutX(10);
+        save_cert.setLayoutY(280);
+        save_cert.setMinSize(150,30);
+        save_cert.setFont(primary);
+        open_cert.setLayoutX(10);
+        open_cert.setLayoutY(320);
+        open_cert.setMinSize(150,30);
+        open_cert.setFont(primary);
+        encrypt_file.setLayoutX(250);
+        encrypt_file.setLayoutY(240);
+        encrypt_file.setMinSize(150,30);
+        encrypt_file.setFont(primary);
+        decrypt_file.setLayoutX(250);
+        decrypt_file.setLayoutY(280);
+        decrypt_file.setMinSize(150,30);
+        decrypt_file.setFont(primary);
+        password_field_label.setLayoutX(10);
+        password_field_label.setLayoutY(90);
+        password_field_label.setMinSize(100,30);
+        password_field_label.setFont(primary);
+        name_field_label.setLayoutX(10);
+        name_field_label.setLayoutY(10);
+        name_field_label.setMinSize(100,30);
+        name_field_label.setFont(primary);
+        expiry_field_label.setLayoutX(10);
+        expiry_field_label.setLayoutY(50);
+        expiry_field_label.setMinSize(100,30);
+        expiry_field_label.setFont(primary);
+        serial_id_field_label.setLayoutX(10);
+        serial_id_field_label.setLayoutY(130);
+        serial_id_field_label.setMinSize(100,30);
+        serial_id_field_label.setFont(primary);
+        password_field.setLayoutX(120);
+        password_field.setLayoutY(90);
+        password_field.setMinSize(150,30);
+        password_field.setFont(primary);
+        name_field.setLayoutX(120);
+        name_field.setLayoutY(10);
+        name_field.setMinSize(150,30);
+        name_field.setFont(primary);
+        expiry_field.setLayoutX(120);
+        expiry_field.setLayoutY(50);
+        expiry_field.setMinSize(150,30);
+        expiry_field.setChronology(Chronology.ofLocale(Locale.getDefault()));
+        serial_id_field.setLayoutX(120);
+        serial_id_field.setLayoutY(130);
+        serial_id_field.setMinSize(400,30);
+        serial_id_field.setFont(primary);
+        show_password.setLayoutX(380);
+        show_password.setLayoutY(90);
+        show_password.setMinSize(200,30);
+        show_password.setFont(primary);
 
     }
 }

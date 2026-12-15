@@ -42,36 +42,28 @@ public class MainScreen{
 //        decrypt_file.setFont(main);
 
 //        create_cert.setBounds(10,240,150,30);
-
 //        save_cert.setBounds(10,280,150,30);
 //        open_cert.setBounds(10,320,150,30);
 //        encrypt_file.setBounds(250,240,150,30);
 //        decrypt_file.setBounds(250,280,150,30);
+
 //        create_cert.addActionListener(this);
 //        open_cert.addActionListener(this);
 //        save_cert.addActionListener(this);
 //        encrypt_file.addActionListener(this);
 //        decrypt_file.addActionListener(this);
+
 //        passwordLabel.setBounds(10,90,100,30);
-//        passwordLabel.setFont(main);
 //        nameLabel.setBounds(10,10,150,30);
-//        nameLabel.setFont(main);
 //        expiryLabel.setBounds(10,50,150,30);
-//        expiryLabel.setFont(main);
 //        serialIDLabel.setBounds(10,130,100,30);
-//        serialIDLabel.setFont(main);
 //        password.setBounds(120,90,150,30);
-//        password.setFont(main);
-//        password.setEchoChar('*');
 //        name.setBounds(120,10,150,30);
-//        name.setFont(main);
 //        expiry.setBounds(120, 50,150,30);
-//        expiry.setFont(main);
-//        expiry.setFormats("dd/MM/yyyy");
 //        serialID.setBounds(120,130,400,30);
-//        serialID.setFont(main);
+
 //        showHidePassword.setBounds(270,90,200,30);
-//        showHidePassword.setFont(main);
+
 //        showHidePassword.addActionListener(this);
 //        saver.setFileFilter(new FileNameExtensionFilter("Media Certificate Files","MCF"));
 //        loader.setFileFilter(new FileNameExtensionFilter("Media Certificate Files","MCF"));
