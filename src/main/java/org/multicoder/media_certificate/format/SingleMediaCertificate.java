@@ -9,7 +9,8 @@ import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 import org.bson.BsonBinary;
 import org.bson.BsonDocument;
 import org.jspecify.annotations.NonNull;
-import org.multicoder.media_certificate.Entrypoint;
+import org.multicoder.media_certificate.Launcher;
+
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 import javax.crypto.SecretKeyFactory;
@@ -75,7 +76,7 @@ public class SingleMediaCertificate {
             random.nextBytes(this.Key_3);
         }
         catch(Exception e){
-            Entrypoint.LOG.error("Error Creating New Single Media Certificate",e);
+            Launcher.LOG.error("Error Creating New Single Media Certificate",e);
             throw new RuntimeException(e);
         }
 
@@ -128,7 +129,7 @@ public class SingleMediaCertificate {
             File f = new File(filename);
             f.delete();
         } catch (Exception e) {
-            Entrypoint.LOG.error("Error locking file, ",e);
+            Launcher.LOG.error("Error locking file, ",e);
             throw new RuntimeException(e);
         }
     }
@@ -146,7 +147,7 @@ public class SingleMediaCertificate {
             File f = new File(filename);
             f.delete();
         } catch (Exception e) {
-            Entrypoint.LOG.error("Error unlocking file, ",e);
+            Launcher.LOG.error("Error unlocking file, ",e);
             throw new RuntimeException(e);
         }
 
@@ -178,7 +179,7 @@ public class SingleMediaCertificate {
                 return result;
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error serializing SingleMediaCertificate",e);
+                Launcher.LOG.error("Error serializing SingleMediaCertificate",e);
                 throw new RuntimeException(e);
             }
         }
@@ -208,7 +209,7 @@ public class SingleMediaCertificate {
                 return new SingleMediaCertificate(Keystore,Name,SerialID,Expiry,Password,AppSecret,Generated,SigningData,Key_1,Key_2,Key_3);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Deserializing SingleMediaCertificate",e);
+                Launcher.LOG.error("Error Deserializing SingleMediaCertificate",e);
                 throw new RuntimeException(e);
             }
         }
@@ -226,7 +227,7 @@ public class SingleMediaCertificate {
                 return md.digest(input.getBytes());
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Hashing Input",e);
+                Launcher.LOG.error("Error Hashing Input",e);
                 throw new RuntimeException(e);
             }
         }
@@ -252,7 +253,7 @@ public class SingleMediaCertificate {
                 return buffer.toByteArray();
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Encrypting Data",e);
+                Launcher.LOG.error("Error Encrypting Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -271,7 +272,7 @@ public class SingleMediaCertificate {
                 return new String(cipher.doFinal(Arrays.copyOfRange(value,16,value.length)));
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Encrypting Data",e);
+                Launcher.LOG.error("Error Encrypting Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -288,7 +289,7 @@ public class SingleMediaCertificate {
                 return cipher1.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -306,7 +307,7 @@ public class SingleMediaCertificate {
                 return cipher1.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -323,7 +324,7 @@ public class SingleMediaCertificate {
                 return cipher2.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -341,7 +342,7 @@ public class SingleMediaCertificate {
                 return cipher2.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -358,7 +359,7 @@ public class SingleMediaCertificate {
                 return cipher3.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -376,7 +377,7 @@ public class SingleMediaCertificate {
                 return cipher3.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -393,7 +394,7 @@ public class SingleMediaCertificate {
                 return cipher1.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Securing Key Data",e);
+                Launcher.LOG.error("Error Securing Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -411,7 +412,7 @@ public class SingleMediaCertificate {
                 return cipher1.doFinal(Key_data);
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Unlocking Key Data",e);
+                Launcher.LOG.error("Error Unlocking Key Data",e);
                 throw new RuntimeException(e);
             }
         }
@@ -428,7 +429,7 @@ public class SingleMediaCertificate {
                 return Base64.getEncoder().encodeToString(key.getEncoded()).toCharArray();
             }
             catch(Exception e){
-                Entrypoint.LOG.error("Error Generating Secret",e);
+                Launcher.LOG.error("Error Generating Secret",e);
                 throw new RuntimeException(e);
             }
         }
@@ -451,7 +452,7 @@ public class SingleMediaCertificate {
                 Keystore.setCertificateEntry("MediaCertificate",cert);
                 Keystore.setKeyEntry("MediaCertificate-Pri",kp.getPrivate(),Generated,new Certificate[] {cert});
             } catch (Exception e) {
-                Entrypoint.LOG.error("Error Generating Signing Certificate",e);
+                Launcher.LOG.error("Error Generating Signing Certificate",e);
                 throw new RuntimeException(e);
             }
         }
@@ -491,7 +492,7 @@ public class SingleMediaCertificate {
                 Keystore.setKeyEntry("MediaCertificate-3-Pri",kp3.getPrivate(),Generated,new Certificate[] {cert3});
 
             } catch (Exception e) {
-                Entrypoint.LOG.error("Error Generating Signing Certificate",e);
+                Launcher.LOG.error("Error Generating Signing Certificate",e);
                 throw new RuntimeException(e);
             }
         }
@@ -530,7 +531,7 @@ public class SingleMediaCertificate {
                 stream3.write(cipher3.doFinal(stream2.toByteArray()));
                 return stream3.toByteArray();
             } catch (Exception e) {
-                Entrypoint.LOG.error("Error encrypting data, ",e);
+                Launcher.LOG.error("Error encrypting data, ",e);
                 throw new RuntimeException(e);
             }
         }
@@ -557,7 +558,7 @@ public class SingleMediaCertificate {
                 Data = cipher.doFinal(Data);
                 return Data;
             } catch (Exception e) {
-                Entrypoint.LOG.error("Error decrypting data, ",e);
+                Launcher.LOG.error("Error decrypting data, ",e);
                 throw new RuntimeException(e);
             }
         }

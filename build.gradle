@@ -20,7 +20,7 @@ dependencies {
 }
 
 application {
-    mainClass = "org.multicoder.media_certificate.Entrypoint"
+    mainClass = "org.multicoder.media_certificate.Launcher"
 }
 javafx {
     version = '27'
