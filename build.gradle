@@ -6,17 +6,17 @@ plugins {
 }
 
 group = 'org.multicoder'
-version = '0.0.1'
+version = '0.0.2'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    shadow(implementation("org.bouncycastle:bcprov-jdk18on:1.87"))
-    shadow(implementation("org.bouncycastle:bcpkix-jdk18on:1.87"))
-    shadow(implementation("org.mongodb:bson:5.14.0"))
-    shadow(implementation("org.apache.logging.log4j:log4j-core:2.26.1"))
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+    implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
+    implementation("org.mongodb:bson:5.14.0")
+    implementation("org.apache.logging.log4j:log4j-core:2.26.1")
 }
 
 application {
@@ -25,4 +25,15 @@ application {
 javafx {
     version = '27'
     modules = [ 'javafx.controls']
+}
+tasks.named('shadowJar') {
+    archiveBaseName.set('MediaCertificate')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+
+    mergeServiceFiles()
+
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
 }

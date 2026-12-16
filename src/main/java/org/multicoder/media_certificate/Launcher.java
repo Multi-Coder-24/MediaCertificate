@@ -14,23 +14,26 @@ import java.security.Security;
 import java.util.Objects;
 
 @SuppressWarnings("unused")
-public class Launcher extends Application {
+public class Launcher{
     public static Logger LOG = LogManager.getLogger("Media Certificate");
     static void main(String[] args) {
-        launch(args);
+        Application.launch(Runner.class,args);
     }
 
 
-    @Override
-    public void start(Stage primaryStage) {
-        LOG.info("Starting Media Certificate");
-        LOG.info("Registering Security Provider");
-        Security.addProvider(new BouncyCastleProvider());
-        LOG.info("Security Provider Registered");
-        LOG.info("Loading Screen");
-        primaryStage.getIcons().add(new Image(Objects.requireNonNull(this.getClass().getClassLoader().getResource("logo-small.png")).toString()));
-        primaryStage.setTitle("Media Certificate");
-        primaryStage.setScene(new Scene(new Screen()));
-        primaryStage.show();
+    public static class Runner extends Application{
+
+        @Override
+        public void start(Stage primaryStage){
+            LOG.info("Starting Media Certificate");
+            LOG.info("Registering Security Provider");
+            Security.addProvider(new BouncyCastleProvider());
+            LOG.info("Security Provider Registered");
+            LOG.info("Loading Screen");
+            primaryStage.getIcons().add(new Image(Objects.requireNonNull(this.getClass().getClassLoader().getResource("logo-small.png")).toString()));
+            primaryStage.setTitle("Media Certificate");
+            primaryStage.setScene(new Scene(new Screen()));
+            primaryStage.show();
+        }
     }
 }
