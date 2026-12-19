@@ -73,10 +73,10 @@ public class Screen extends Pane {
     }
 
     private void setupEvents() {
-        create_cert.setOnMouseClicked(this::OnEvent);
-        open_cert.setOnMouseClicked(this::OnEvent);
-        encrypt_file.setOnMouseClicked(this::OnEvent);
-        decrypt_file.setOnMouseClicked(this::OnEvent);
+        create_cert.setOnAction(this::OnEvent);
+        open_cert.setOnAction(this::OnEvent);
+        encrypt_file.setOnAction(this::OnEvent);
+        decrypt_file.setOnAction(this::OnEvent);
     }
 
     private void OnEvent(Event event) {
